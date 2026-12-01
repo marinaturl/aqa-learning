@@ -2,8 +2,6 @@ package org.example;
 
 import java.util.Arrays;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
@@ -25,58 +23,16 @@ public class Main {
 
         System.out.println(isLeapYear(2000));  //9
 
-        //10
-        int[] array = {1,1,1,0,0,0,1,0,0,0,1,1,1};
-        for(int i=0; i< array.length;i++){
-            if (array[i] == 0) {
-                array[i] = 1;
-            }else {
-                array[i] = 0;
-            }
-        }
-        for(int num: array){
-            System.out.print(num+" ");
-        }
+        invertArray(); //10
 
-        //11
+        fillArray(); //11
 
-        int[] numbers = new int[100];
-        for (int i=0, j=1; i< numbers.length; i++, j++){
-            numbers[i]=j;
-        }
-        System.out.println("\n"+Arrays.toString(numbers));
+        multiplyArray(); //12
 
-        //12
-
-        int[] nums = {1, 5, 3, 2, 11, 4, 5, 2, 4, 8, 9, 1};
-        for(int i=0; i< nums.length;i++){
-            if (nums[i]<6){
-                nums[i]*=2;
-            }
-        }
-        System.out.println(Arrays.toString(nums));
-
-        //13
-
-        int[][] twoDimArray= new int [5][5];
-        for(int i=0; i< twoDimArray.length;i++){
-            for(int j=0; j< twoDimArray[i].length; j++){
-                if (i==j){
-                    twoDimArray[i][j]=1;
-                }
-                if (i+j==twoDimArray.length-1){
-                    twoDimArray[i][j]=1;
-                }
-            }
-        }
-
-        System.out.println(Arrays.deepToString(twoDimArray));
-
-        //14
+        fillDiagonals(); //13
 
         int[] createdArray = createArray(8, 25);
-        System.out.println(Arrays.toString(createdArray));
-
+        System.out.println(Arrays.toString(createdArray));  //14
     }
 
     //1
@@ -152,9 +108,58 @@ public class Main {
         return false;
     }
 
+    //10
+    public static void invertArray() {
+        int[] array = {1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1};
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == 0) {
+                array[i] = 1;
+            } else {
+                array[i] = 0;
+            }
+        }
+        for (int num : array) {
+            System.out.print(num + " ");
+        }
+    }
+
+    //11
+    public static void fillArray() {
+        int[] numbers = new int[100];
+        for (int i = 0, j = 1; i < numbers.length; i++, j++) {
+            numbers[i] = j;
+        }
+        System.out.println("\n" + Arrays.toString(numbers));
+    }
+
+    //12
+    public static void multiplyArray() {
+        int[] nums = {1, 5, 3, 2, 11, 4, 5, 2, 4, 8, 9, 1};
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] < 6) {
+                nums[i] *= 2;
+            }
+        }
+        System.out.println(Arrays.toString(nums));
+    }
+
+    //13
+    public static void fillDiagonals() {
+        int[][] twoDimArray = new int[5][5];
+        for (int i = 0; i < twoDimArray.length; i++) {
+            for (int j = 0; j < twoDimArray[i].length; j++) {
+                if (i == j) {
+                    twoDimArray[i][j] = 1;
+                }
+                if (i + j == twoDimArray.length - 1) {
+                    twoDimArray[i][j] = 1;
+                }
+            }
+        }
+        System.out.println(Arrays.deepToString(twoDimArray));
+    }
 
     //14
-
     public static int[] createArray(int len, int initialValue){
         int[] array = new int[len];
         for(int i=0; i<len; i++){
@@ -162,5 +167,4 @@ public class Main {
         }
         return array;
     }
-
 }
